@@ -1,7 +1,7 @@
 # collage-builder
 
-Локальный MVP-редактор Telegram collage для [allure-notifications](https://github.com/qa-guru/allure-notifications).
-Nested git в `projects/allure-notifications-home/collage-builder/` — **не** jar / `CollageRenderer`.
+MVP-редактор Telegram collage для [allure-notifications](https://github.com/qa-guru/allure-notifications).
+Репозиторий: [qa-guru/collage-builder](https://github.com/qa-guru/collage-builder). Nested clone в monorepo `projects/allure-notifications-home/collage-builder/` — **не** jar / `CollageRenderer`.
 
 ## Canon (MVP)
 
@@ -41,5 +41,5 @@ Open: [http://localhost:3010/](http://localhost:3010/)
 
 ## Out of scope
 
-Jar free-grid · design-system `widget-tile` · monorepo meta sync · remote без OK.
-(Free-grid **in jar** is implemented on branch `feature/collage-free-grid`; this builder exports `layout: free`.)
+Design-system `widget-tile` · monorepo meta (см. hub README).
+Jar free-grid: [PR #478](https://github.com/qa-guru/allure-notifications/pull/478) (`feature/collage-free-grid`); этот builder экспортирует `layout: free`.
