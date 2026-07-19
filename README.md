@@ -19,7 +19,7 @@ Nested git в `projects/allure-notifications-home/collage-builder/` — **не**
 | State | `{ version:1, canvas:{w,h,cols,rows}, items:[{id,type,x,y,w,h}] }` |
 | Persist | `localStorage` key `collage-builder:v1` |
 | Export / Import | JSON (`canvas` + `items`; legacy `panels` on import) |
-| Export jar | `chart-snippet.json` → `base.chart` (rows; w/h lossy) |
+| Export jar | `chart-snippet.json` → `base.chart` (`layout: free` lossless; `_panelsRowsLossy` fallback) |
 | Empty | empty-state overlay when no items |
 
 **Canon + wiring:** [CANON.md](CANON.md) — preset **CB-870-grid**.
@@ -41,4 +41,5 @@ Open: [http://localhost:3010/](http://localhost:3010/)
 
 ## Out of scope
 
-Jar free-grid · `CollageRenderer` Java PR · design-system `widget-tile` · monorepo meta sync · remote без OK.
+Jar free-grid · design-system `widget-tile` · monorepo meta sync · remote без OK.
+(Free-grid **in jar** is implemented on branch `feature/collage-free-grid`; this builder exports `layout: free`.)
