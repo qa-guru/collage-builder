@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>collage-builder — 870×1080 · 10×10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack@11.3.0/dist/gridstack.min.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="cb-app" data-testid="collage-builder">
+    <header class="cb-header">
+      <h1 class="cb-header__title">collage-builder</h1>
+      <p class="cb-header__meta">870×1080 · 10×10 · cell 87×108 · margin 0 · float off · min 1×1 · localStorage v1</p>
+      <div class="cb-header__actions">
+        <div class="cb-presets" id="canvas-presets" role="group" aria-label="Canvas preset" data-testid="canvas-presets">
+          <button type="button" class="cb-btn cb-btn--on" data-preset="870x1080" data-testid="preset-870x1080" title="870×1080 · 10×10">870×1080</button>
+          <button type="button" class="cb-btn" data-preset="1080x1080" data-testid="preset-1080x1080" disabled title="Soon">1080²</button>
+          <button type="button" class="cb-btn" data-preset="1410x1080" data-testid="preset-1410x1080" disabled title="Soon">1410×1080</button>
+        </div>
+        <label class="cb-theme" title="Canvas theme">
+          <span class="cb-theme__label">Theme</span>
+          <select id="canvas-theme" data-testid="canvas-theme" aria-label="Canvas theme">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+        <button type="button" class="cb-btn" id="btn-copy" data-testid="btn-copy" disabled title="Copy selected">Copy</button>
+        <button type="button" class="cb-btn cb-btn--danger" id="btn-delete" data-testid="btn-delete" disabled title="Delete selected (Del)">Delete</button>
+        <button type="button" class="cb-btn" id="btn-export" data-testid="btn-export">Export JSON</button>
+        <button type="button" class="cb-btn" id="btn-import" data-testid="btn-import">Import JSON</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden data-testid="import-file" />
+        <button type="button" class="cb-btn" id="btn-reset" data-testid="btn-reset">Reset</button>
+        <button type="button" class="cb-btn cb-btn--danger" id="btn-clear" data-testid="btn-clear">Clear</button>
+      </div>
+    </header>
+
+    <div class="cb-workspace">
+      <aside class="cb-palette" aria-label="Palette">
+        <p class="cb-section-title">Palette</p>
+        <div class="cb-palette__list" id="palette" data-testid="palette"></div>
+      </aside>
+
+      <main class="cb-editor-wrap" aria-label="Editor">
+        <div class="cb-canvas-shell" id="canvas-shell">
+          <div class="cb-canvas cb-canvas--dark" id="canvas" data-testid="canvas" data-theme="dark">
+            <div class="grid-stack" id="grid" data-testid="grid"></div>
+            <div class="cb-empty" id="empty-state" data-testid="empty-state" hidden>
+              <p class="cb-empty__title">Canvas empty</p>
+              <p class="cb-empty__hint">Click or drag a panel from the palette</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="cb-previews" aria-label="Previews">
+        <div>
+          <p class="cb-preview-block__label">Full · 405×503</p>
+          <div class="cb-preview-frame" data-testid="preview-full">
+            <div class="cb-preview-frame__stage" id="preview-full"></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cb-preview-block__label">TG · 405×503</p>
+          <div class="cb-tg" data-testid="preview-tg">
+            <div class="cb-tg__top">
+              <div class="cb-tg__avatar" aria-hidden="true"></div>
+              <div>
+                <div class="cb-tg__bot-name" id="tg-bot-name">Monitoring Bot</div>
+                <div class="cb-tg__bot-sub">bot · channel</div>
+              </div>
+            </div>
+            <div class="cb-tg__bubble">
+              <div class="cb-tg__photo">
+                <div class="cb-tg__photo-stage" id="preview-tg-photo"></div>
+              </div>
+              <pre class="cb-tg__text" id="tg-mock-text"></pre>
+              <div class="cb-tg__foot">
+                <span id="tg-time">18:18</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gridstack@11.3.0/dist/gridstack-all.js"></script>
+  <script src="js/panel-mocks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
